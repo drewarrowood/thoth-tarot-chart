@@ -122,6 +122,7 @@
     .topbar-inner, .wrap {
       width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
+      max-width: 100%;
     }
     .topbar-inner {
       display: flex;
@@ -261,13 +262,14 @@
     }
     .wheel-layout, .wheel-panel, .wheel-wrap { min-width: 0; max-width: 100%; }
     .wheel-panel { padding: 8px 8px 4px; }
-    .wheel-wrap { width: 100%; }
+    .wheel-wrap { width: 100%; overflow: visible; }
     .wheel {
       display: block;
       width: 100%;
       height: auto;
-      max-width: 720px;
+      max-width: min(720px, 100%);
       margin: 0 auto;
+      overflow: visible;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     .sign-strip {
@@ -384,6 +386,8 @@
     }
     .table-wrap {
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--bg-elev);
@@ -396,6 +400,7 @@
       font-size: 13.5px;
       min-width: 720px;
     }
+    #court-table { min-width: 0; }
     th, td {
       text-align: left;
       padding: 9px 10px;
@@ -470,14 +475,38 @@
     }
     @media (max-width: 759px) {
       body { font-size: 16px; }
+      .topbar-inner, .wrap {
+        width: min(1120px, calc(100% - 16px));
+      }
+      header.hero { padding: 24px 0 8px; }
+      .theme-toggle {
+        min-height: 44px;
+        padding: 8px 14px;
+      }
+      .toc a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 12px;
+      }
       .prop { grid-template-columns: 1fr; gap: 2px; }
+      .details { padding: 14px 14px 8px; }
       .sign-strip { display: grid; }
+      .sign-strip button {
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 12px;
+      }
+      select, .btn { min-height: 44px; }
       .table-hint { display: block; }
       .wheel-hint { display: block; }
-      .wheel-panel { overflow: hidden; }
-      .wheel-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
-      .wheel { width: 680px; max-width: none; }
-      .wheel-panel { padding-bottom: 0; }
+      .wheel-panel { overflow: visible; padding: 4px 2px 0; }
+      .wheel-wrap { overflow: visible; width: 100%; }
+      .wheel { width: 100%; max-width: 100%; }
+      .wheel .sign-name { font-size: 18px; }
+    }
+    @media (max-width: 420px) {
+      .sign-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -543,7 +572,7 @@
       <div class="wheel-layout">
         <div class="panel wheel-panel">
           <div class="wheel-wrap" id="wheel-wrap"></div>
-          <p class="wheel-hint">Swipe the wheel sideways to read every label. The buttons below select a sign.</p>
+          <p class="wheel-hint">Tap a sign or a decan on the wheel. The buttons below also select a sign.</p>
           <div class="sign-strip" id="sign-strip" aria-label="Signs"></div>
         </div>
         <aside class="panel details" aria-live="polite">
@@ -640,7 +669,6 @@
 
     <section id="courts">
       <h2>Court cards and Aces</h2>
-      <p class="table-hint">Scroll sideways to see every column.</p>
       <div class="table-wrap">
         <table id="court-table">
           <thead>
@@ -886,7 +914,7 @@
       var rIn = 216, rMid = 304, rOut = 342;
       var svg = svgEl("svg", {
         class: "wheel",
-        viewBox: "-28 -20 856 840",
+        viewBox: "-44 -32 888 864",
         role: "img",
         "aria-label": "Zodiac wheel of 36 decans",
       });
