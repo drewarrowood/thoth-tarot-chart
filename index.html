@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="How the 78 cards of the Thoth deck map onto the elements, the seven classical planets and the twelve signs of the zodiac, checked card by card against The Book of Thoth.">
+  <title>Planets, Constellations and the Thoth Tarot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231c1914'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e0b15a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23e0b15a'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("thoth-theme");
+        var dark = saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Thoth Symbols";
+      src: url("data:font/ttf;base64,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KRIDKCclBShBAyclAyYlCwUmDwMlCwMk/gMj/gMiDwMhARAFIRIDIGQDH/oDHh0NBR5kAx0NAxwRQgUc/gMb+gMaQgMZEUIFGf4DGGQDFxYZBRf+AxYBEAUWGQMV/gMU/gMT/gMSEUIFEv4DEQItBRFCAxB9Aw9kAw7+Aw0MFgUN/gMMARAFDBYDC/4DChADCf4DCAItBQj+AwcUAwZkAwQBEAUE/gNAFQMCLQUD/gMCARAFAi0DARADAP4DAbgBZIWNASsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKwArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrHQE1ALgAywDLAMEAqgCcAaYAuABmAAAAcQDLAKACsgCFAHUAuADDAcsBiQItAMsApgDwANMAqgCHAMsDqgQAAUoAMwDLAAAA2QUCAPQBVAC0AJwBOQEUATkHBgQABE4EtARSBLgE5wTNADcEcwTNBGAEcwEzA6IFVgWmBVYFOQPFAhIAyQAfALgB3wBzALoD6QMzA7wERAQOAN8DzQOqAOUDqgQEAAAAywCPAKQAewC4ABQBbwB/AnsCUgCPAMcFzQCaAJoAbwDLAM0BngHTAPAAugGDANUAmAMEAkgAngHVAMEAywD2AIMDVAJ/AAADMwJmANMAxwCkAM0AjwCaAHMEAAXVAQoA/gIrAKQAtACcAAAAYgCcAAAAHQMtBdUF1QXVBfAAfwB7AFQApAa4BhQHIwHTALgAywCmAcMB7AaTAKAA0wNcA3ED2wGFBCMEqARIAI8BOQEUATkDYACPBdUBmgYUByMGZgF5BGAEYARgBHsAnAAAAncEYAGqAOkEYAdiAHsAxQB/AnsAAAC0AlIFzQBmALwAZgB3BhAAzQE7AYUDiQCPAHsAAAAdAM0HSgQvAJwAnAAAB30AbwAAAG8DNQBqAG8AewCuALIALQOWAI8CewD2AIMDVAY3BfYAjwCcBOECZgCPAY0C9gDNA0QAKQBmBO4AcwAAFAAAlgAAAAAADQCiAAMAAQQJAAABMAAAAAMAAQQJAAEAFgEwAAMAAQQJAAIACAFGAAMAAQQJAAMAFgEwAAMAAQQJAAQAFgEwAAMAAQQJAAUAGAFOAAMAAQQJAAYAFAFmAAMAAQQJAAgAIgF6AAMAAQQJAAsAOgGcAAMAAQQJAA0lOgHWAAMAAQQJAA4AaCcQAAMAAQQJABAAFgEwAAMAAQQJABEACAFGAEMAbwBwAHkAcgBpAGcAaAB0ACAAKABjACkAIAAyADAAMAAzACAAYgB5ACAAQgBpAHQAcwB0AHIAZQBhAG0ALAAgAEkAbgBjAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAC4ACgBDAG8AcAB5AHIAaQBnAGgAdAAgACgAYwApACAAMgAwADAANgAgAGIAeQAgAFQAYQB2AG0AagBvAG4AZwAgAEIAYQBoAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAC4ACgBEAGUAagBhAFYAdQAgAGMAaABhAG4AZwBlAHMAIABhAHIAZQAgAGkAbgAgAHAAdQBiAGwAaQBjACAAZABvAG0AYQBpAG4ACgBEAGUAagBhAFYAdQAgAFMAYQBuAHMAQgBvAG8AawBWAGUAcgBzAGkAbwBuACAAMgAuADMANwBEAGUAagBhAFYAdQBTAGEAbgBzAEQAZQBqAGEAVgB1ACAAZgBvAG4AdABzACAAdABlAGEAbQBoAHQAdABwADoALwAvAGQAZQBqAGEAdgB1AC4AcwBvAHUAcgBjAGUAZgBvAHIAZwBlAC4AbgBlAHQARgBvAG4AdABzACAAYQByAGUAIAAoAGMAKQAgAEIAaQB0AHMAdAByAGUAYQBtACAAKABzAGUAZQAgAGIAZQBsAG8AdwApAC4AIABEAGUAagBhAFYAdQAgAGMAaABhAG4AZwBlAHMAIABhAHIAZQAgAGkAbgAgAHAAdQBiAGwAaQBjACAAZABvAG0AYQBpAG4ALgAgAEcAbAB5AHAAaABzACAAaQBtAHAAbwByAHQAZQBkACAAZgByAG8AbQAgAEEAcgBlAHYAIABmAG8AbgB0AHMAIABhAHIAZQAgACgAYwApACAAVABhAHYAbQBqAHUAbgBnACAAQgBhAGgAIAAoAHMAZQBlACAAYgBlAGwAbwB3ACkACgAKAEIAaQB0AHMAdAByAGUAYQBtACAAVgBlAHIAYQAgAEYAbwBuAHQAcwAgAEMAbwBwAHkAcgBpAGcAaAB0AAoALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ACgAKAEMAbwBwAHkAcgBpAGcAaAB0ACAAKABjACkAIAAyADAAMAAzACAAYgB5ACAAQgBpAHQAcwB0AHIAZQBhAG0ALAAgAEkAbgBjAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAC4AIABCAGkAdABzAHQAcgBlAGEAbQAgAFYAZQByAGEAIABpAHMACgBhACAAdAByAGEAZABlAG0AYQByAGsAIABvAGYAIABCAGkAdABzAHQAcgBlAGEAbQAsACAASQBuAGMALgAKAAoAUABlAHIAbQBpAHMAcwBpAG8AbgAgAGkAcwAgAGgAZQByAGUAYgB5ACAAZwByAGEAbgB0AGUAZAAsACAAZgByAGUAZQAgAG8AZgAgAGMAaABhAHIAZwBlACwAIAB0AG8AIABhAG4AeQAgAHAAZQByAHMAbwBuACAAbwBiAHQAYQBpAG4AaQBuAGcAIABhACAAYwBvAHAAeQAKAG8AZgAgAHQAaABlACAAZgBvAG4AdABzACAAYQBjAGMAbwBtAHAAYQBuAHkAaQBuAGcAIAB0AGgAaQBzACAAbABpAGMAZQBuAHMAZQAgACgAIgBGAG8AbgB0AHMAIgApACAAYQBuAGQAIABhAHMAcwBvAGMAaQBhAHQAZQBkAAoAZABvAGMAdQBtAGUAbgB0AGEAdABpAG8AbgAgAGYAaQBsAGUAcwAgACgAdABoAGUAIAAiAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUAIgApACwAIAB0AG8AIAByAGUAcAByAG8AZAB1AGMAZQAgAGEAbgBkACAAZABpAHMAdAByAGkAYgB1AHQAZQAgAHQAaABlAAoARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAsACAAaQBuAGMAbAB1AGQAaQBuAGcAIAB3AGkAdABoAG8AdQB0ACAAbABpAG0AaQB0AGEAdABpAG8AbgAgAHQAaABlACAAcgBpAGcAaAB0AHMAIAB0AG8AIAB1AHMAZQAsACAAYwBvAHAAeQAsACAAbQBlAHIAZwBlACwACgBwAHUAYgBsAGkAcwBoACwAIABkAGkAcwB0AHIAaQBiAHUAdABlACwAIABhAG4AZAAvAG8AcgAgAHMAZQBsAGwAIABjAG8AcABpAGUAcwAgAG8AZgAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAsACAAYQBuAGQAIAB0AG8AIABwAGUAcgBtAGkAdAAKAHAAZQByAHMAbwBuAHMAIAB0AG8AIAB3AGgAbwBtACAAdABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAaQBzACAAZgB1AHIAbgBpAHMAaABlAGQAIAB0AG8AIABkAG8AIABzAG8ALAAgAHMAdQBiAGoAZQBjAHQAIAB0AG8AIAB0AGgAZQAKAGYAbwBsAGwAbwB3AGkAbgBnACAAYwBvAG4AZABpAHQAaQBvAG4AcwA6AAoACgBUAGgAZQAgAGEAYgBvAHYAZQAgAGMAbwBwAHkAcgBpAGcAaAB0ACAAYQBuAGQAIAB0AHIAYQBkAGUAbQBhAHIAawAgAG4AbwB0AGkAYwBlAHMAIABhAG4AZAAgAHQAaABpAHMAIABwAGUAcgBtAGkAcwBzAGkAbwBuACAAbgBvAHQAaQBjAGUAIABzAGgAYQBsAGwACgBiAGUAIABpAG4AYwBsAHUAZABlAGQAIABpAG4AIABhAGwAbAAgAGMAbwBwAGkAZQBzACAAbwBmACAAbwBuAGUAIABvAHIAIABtAG8AcgBlACAAbwBmACAAdABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAdAB5AHAAZQBmAGEAYwBlAHMALgAKAAoAVABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAbQBhAHkAIABiAGUAIABtAG8AZABpAGYAaQBlAGQALAAgAGEAbAB0AGUAcgBlAGQALAAgAG8AcgAgAGEAZABkAGUAZAAgAHQAbwAsACAAYQBuAGQAIABpAG4AIABwAGEAcgB0AGkAYwB1AGwAYQByAAoAdABoAGUAIABkAGUAcwBpAGcAbgBzACAAbwBmACAAZwBsAHkAcABoAHMAIABvAHIAIABjAGgAYQByAGEAYwB0AGUAcgBzACAAaQBuACAAdABoAGUAIABGAG8AbgB0AHMAIABtAGEAeQAgAGIAZQAgAG0AbwBkAGkAZgBpAGUAZAAgAGEAbgBkAAoAYQBkAGQAaQB0AGkAbwBuAGEAbAAgAGcAbAB5AHAAaABzACAAbwByACAAYwBoAGEAcgBhAGMAdABlAHIAcwAgAG0AYQB5ACAAYgBlACAAYQBkAGQAZQBkACAAdABvACAAdABoAGUAIABGAG8AbgB0AHMALAAgAG8AbgBsAHkAIABpAGYAIAB0AGgAZQAgAGYAbwBuAHQAcwAKAGEAcgBlACAAcgBlAG4AYQBtAGUAZAAgAHQAbwAgAG4AYQBtAGUAcwAgAG4AbwB0ACAAYwBvAG4AdABhAGkAbgBpAG4AZwAgAGUAaQB0AGgAZQByACAAdABoAGUAIAB3AG8AcgBkAHMAIAAiAEIAaQB0AHMAdAByAGUAYQBtACIAIABvAHIAIAB0AGgAZQAgAHcAbwByAGQACgAiAFYAZQByAGEAIgAuAAoACgBUAGgAaQBzACAATABpAGMAZQBuAHMAZQAgAGIAZQBjAG8AbQBlAHMAIABuAHUAbABsACAAYQBuAGQAIAB2AG8AaQBkACAAdABvACAAdABoAGUAIABlAHgAdABlAG4AdAAgAGEAcABwAGwAaQBjAGEAYgBsAGUAIAB0AG8AIABGAG8AbgB0AHMAIABvAHIAIABGAG8AbgB0AAoAUwBvAGYAdAB3AGEAcgBlACAAdABoAGEAdAAgAGgAYQBzACAAYgBlAGUAbgAgAG0AbwBkAGkAZgBpAGUAZAAgAGEAbgBkACAAaQBzACAAZABpAHMAdAByAGkAYgB1AHQAZQBkACAAdQBuAGQAZQByACAAdABoAGUAIAAiAEIAaQB0AHMAdAByAGUAYQBtAAoAVgBlAHIAYQAiACAAbgBhAG0AZQBzAC4ACgAKAFQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAG0AYQB5ACAAYgBlACAAcwBvAGwAZAAgAGEAcwAgAHAAYQByAHQAIABvAGYAIABhACAAbABhAHIAZwBlAHIAIABzAG8AZgB0AHcAYQByAGUAIABwAGEAYwBrAGEAZwBlACAAYgB1AHQAIABuAG8ACgBjAG8AcAB5ACAAbwBmACAAbwBuAGUAIABvAHIAIABtAG8AcgBlACAAbwBmACAAdABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAdAB5AHAAZQBmAGEAYwBlAHMAIABtAGEAeQAgAGIAZQAgAHMAbwBsAGQAIABiAHkAIABpAHQAcwBlAGwAZgAuAAoACgBUAEgARQAgAEYATwBOAFQAIABTAE8ARgBUAFcAQQBSAEUAIABJAFMAIABQAFIATwBWAEkARABFAEQAIAAiAEEAUwAgAEkAUwAiACwAIABXAEkAVABIAE8AVQBUACAAVwBBAFIAUgBBAE4AVABZACAATwBGACAAQQBOAFkAIABLAEkATgBEACwAIABFAFgAUABSAEUAUwBTAAoATwBSACAASQBNAFAATABJAEUARAAsACAASQBOAEMATABVAEQASQBOAEcAIABCAFUAVAAgAE4ATwBUACAATABJAE0ASQBUAEUARAAgAFQATwAgAEEATgBZACAAVwBBAFIAUgBBAE4AVABJAEUAUwAgAE8ARgAgAE0ARQBSAEMASABBAE4AVABBAEIASQBMAEkAVABZACwACgBGAEkAVABOAEUAUwBTACAARgBPAFIAIABBACAAUABBAFIAVABJAEMAVQBMAEEAUgAgAFAAVQBSAFAATwBTAEUAIABBAE4ARAAgAE4ATwBOAEkATgBGAFIASQBOAEcARQBNAEUATgBUACAATwBGACAAQwBPAFAAWQBSAEkARwBIAFQALAAgAFAAQQBUAEUATgBUACwACgBUAFIAQQBEAEUATQBBAFIASwAsACAATwBSACAATwBUAEgARQBSACAAUgBJAEcASABUAC4AIABJAE4AIABOAE8AIABFAFYARQBOAFQAIABTAEgAQQBMAEwAIABCAEkAVABTAFQAUgBFAEEATQAgAE8AUgAgAFQASABFACAARwBOAE8ATQBFAAoARgBPAFUATgBEAEEAVABJAE8ATgAgAEIARQAgAEwASQBBAEIATABFACAARgBPAFIAIABBAE4AWQAgAEMATABBAEkATQAsACAARABBAE0AQQBHAEUAUwAgAE8AUgAgAE8AVABIAEUAUgAgAEwASQBBAEIASQBMAEkAVABZACwAIABJAE4AQwBMAFUARABJAE4ARwAKAEEATgBZACAARwBFAE4ARQBSAEEATAAsACAAUwBQAEUAQwBJAEEATAAsACAASQBOAEQASQBSAEUAQwBUACwAIABJAE4AQwBJAEQARQBOAFQAQQBMACwAIABPAFIAIABDAE8ATgBTAEUAUQBVAEUATgBUAEkAQQBMACAARABBAE0AQQBHAEUAUwAsAAoAVwBIAEUAVABIAEUAUgAgAEkATgAgAEEATgAgAEEAQwBUAEkATwBOACAATwBGACAAQwBPAE4AVABSAEEAQwBUACwAIABUAE8AUgBUACAATwBSACAATwBUAEgARQBSAFcASQBTAEUALAAgAEEAUgBJAFMASQBOAEcAIABGAFIATwBNACwAIABPAFUAVAAgAE8ARgAKAFQASABFACAAVQBTAEUAIABPAFIAIABJAE4AQQBCAEkATABJAFQAWQAgAFQATwAgAFUAUwBFACAAVABIAEUAIABGAE8ATgBUACAAUwBPAEYAVABXAEEAUgBFACAATwBSACAARgBSAE8ATQAgAE8AVABIAEUAUgAgAEQARQBBAEwASQBOAEcAUwAgAEkATgAgAFQASABFAAoARgBPAE4AVAAgAFMATwBGAFQAVwBBAFIARQAuAAoACgBFAHgAYwBlAHAAdAAgAGEAcwAgAGMAbwBuAHQAYQBpAG4AZQBkACAAaQBuACAAdABoAGkAcwAgAG4AbwB0AGkAYwBlACwAIAB0AGgAZQAgAG4AYQBtAGUAcwAgAG8AZgAgAEcAbgBvAG0AZQAsACAAdABoAGUAIABHAG4AbwBtAGUACgBGAG8AdQBuAGQAYQB0AGkAbwBuACwAIABhAG4AZAAgAEIAaQB0AHMAdAByAGUAYQBtACAASQBuAGMALgAsACAAcwBoAGEAbABsACAAbgBvAHQAIABiAGUAIAB1AHMAZQBkACAAaQBuACAAYQBkAHYAZQByAHQAaQBzAGkAbgBnACAAbwByAAoAbwB0AGgAZQByAHcAaQBzAGUAIAB0AG8AIABwAHIAbwBtAG8AdABlACAAdABoAGUAIABzAGEAbABlACwAIAB1AHMAZQAgAG8AcgAgAG8AdABoAGUAcgAgAGQAZQBhAGwAaQBuAGcAcwAgAGkAbgAgAHQAaABpAHMAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlAAoAdwBpAHQAaABvAHUAdAAgAHAAcgBpAG8AcgAgAHcAcgBpAHQAdABlAG4AIABhAHUAdABoAG8AcgBpAHoAYQB0AGkAbwBuACAAZgByAG8AbQAgAHQAaABlACAARwBuAG8AbQBlACAARgBvAHUAbgBkAGEAdABpAG8AbgAgAG8AcgAgAEIAaQB0AHMAdAByAGUAYQBtAAoASQBuAGMALgAsACAAcgBlAHMAcABlAGMAdABpAHYAZQBsAHkALgAgAEYAbwByACAAZgB1AHIAdABoAGUAcgAgAGkAbgBmAG8AcgBtAGEAdABpAG8AbgAsACAAYwBvAG4AdABhAGMAdAA6ACAAZgBvAG4AdABzACAAYQB0ACAAZwBuAG8AbQBlACAAZABvAHQACgBvAHIAZwAuACAACgAKAEEAcgBlAHYAIABGAG8AbgB0AHMAIABDAG8AcAB5AHIAaQBnAGgAdAAKAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAC0ALQAtAAoACgBDAG8AcAB5AHIAaQBnAGgAdAAgACgAYwApACAAMgAwADAANgAgAGIAeQAgAFQAYQB2AG0AagBvAG4AZwAgAEIAYQBoAC4AIABBAGwAbAAgAFIAaQBnAGgAdABzACAAUgBlAHMAZQByAHYAZQBkAC4ACgAKAFAAZQByAG0AaQBzAHMAaQBvAG4AIABpAHMAIABoAGUAcgBlAGIAeQAgAGcAcgBhAG4AdABlAGQALAAgAGYAcgBlAGUAIABvAGYAIABjAGgAYQByAGcAZQAsACAAdABvACAAYQBuAHkAIABwAGUAcgBzAG8AbgAgAG8AYgB0AGEAaQBuAGkAbgBnAAoAYQAgAGMAbwBwAHkAIABvAGYAIAB0AGgAZQAgAGYAbwBuAHQAcwAgAGEAYwBjAG8AbQBwAGEAbgB5AGkAbgBnACAAdABoAGkAcwAgAGwAaQBjAGUAbgBzAGUAIAAoACIARgBvAG4AdABzACIAKQAgAGEAbgBkAAoAYQBzAHMAbwBjAGkAYQB0AGUAZAAgAGQAbwBjAHUAbQBlAG4AdABhAHQAaQBvAG4AIABmAGkAbABlAHMAIAAoAHQAaABlACAAIgBGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACIAKQAsACAAdABvACAAcgBlAHAAcgBvAGQAdQBjAGUACgBhAG4AZAAgAGQAaQBzAHQAcgBpAGIAdQB0AGUAIAB0AGgAZQAgAG0AbwBkAGkAZgBpAGMAYQB0AGkAbwBuAHMAIAB0AG8AIAB0AGgAZQAgAEIAaQB0AHMAdAByAGUAYQBtACAAVgBlAHIAYQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUALAAKAGkAbgBjAGwAdQBkAGkAbgBnACAAdwBpAHQAaABvAHUAdAAgAGwAaQBtAGkAdABhAHQAaQBvAG4AIAB0AGgAZQAgAHIAaQBnAGgAdABzACAAdABvACAAdQBzAGUALAAgAGMAbwBwAHkALAAgAG0AZQByAGcAZQAsACAAcAB1AGIAbABpAHMAaAAsAAoAZABpAHMAdAByAGkAYgB1AHQAZQAsACAAYQBuAGQALwBvAHIAIABzAGUAbABsACAAYwBvAHAAaQBlAHMAIABvAGYAIAB0AGgAZQAgAEYAbwBuAHQAIABTAG8AZgB0AHcAYQByAGUALAAgAGEAbgBkACAAdABvACAAcABlAHIAbQBpAHQACgBwAGUAcgBzAG8AbgBzACAAdABvACAAdwBoAG8AbQAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAGkAcwAgAGYAdQByAG4AaQBzAGgAZQBkACAAdABvACAAZABvACAAcwBvACwAIABzAHUAYgBqAGUAYwB0ACAAdABvAAoAdABoAGUAIABmAG8AbABsAG8AdwBpAG4AZwAgAGMAbwBuAGQAaQB0AGkAbwBuAHMAOgAKAAoAVABoAGUAIABhAGIAbwB2AGUAIABjAG8AcAB5AHIAaQBnAGgAdAAgAGEAbgBkACAAdAByAGEAZABlAG0AYQByAGsAIABuAG8AdABpAGMAZQBzACAAYQBuAGQAIAB0AGgAaQBzACAAcABlAHIAbQBpAHMAcwBpAG8AbgAgAG4AbwB0AGkAYwBlAAoAcwBoAGEAbABsACAAYgBlACAAaQBuAGMAbAB1AGQAZQBkACAAaQBuACAAYQBsAGwAIABjAG8AcABpAGUAcwAgAG8AZgAgAG8AbgBlACAAbwByACAAbQBvAHIAZQAgAG8AZgAgAHQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAKAHQAeQBwAGUAZgBhAGMAZQBzAC4ACgAKAFQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAG0AYQB5ACAAYgBlACAAbQBvAGQAaQBmAGkAZQBkACwAIABhAGwAdABlAHIAZQBkACwAIABvAHIAIABhAGQAZABlAGQAIAB0AG8ALAAgAGEAbgBkACAAaQBuAAoAcABhAHIAdABpAGMAdQBsAGEAcgAgAHQAaABlACAAZABlAHMAaQBnAG4AcwAgAG8AZgAgAGcAbAB5AHAAaABzACAAbwByACAAYwBoAGEAcgBhAGMAdABlAHIAcwAgAGkAbgAgAHQAaABlACAARgBvAG4AdABzACAAbQBhAHkAIABiAGUACgBtAG8AZABpAGYAaQBlAGQAIABhAG4AZAAgAGEAZABkAGkAdABpAG8AbgBhAGwAIABnAGwAeQBwAGgAcwAgAG8AcgAgAGMAaABhAHIAYQBjAHQAZQByAHMAIABtAGEAeQAgAGIAZQAgAGEAZABkAGUAZAAgAHQAbwAgAHQAaABlAAoARgBvAG4AdABzACwAIABvAG4AbAB5ACAAaQBmACAAdABoAGUAIABmAG8AbgB0AHMAIABhAHIAZQAgAHIAZQBuAGEAbQBlAGQAIAB0AG8AIABuAGEAbQBlAHMAIABuAG8AdAAgAGMAbwBuAHQAYQBpAG4AaQBuAGcAIABlAGkAdABoAGUAcgAKAHQAaABlACAAdwBvAHIAZABzACAAIgBUAGEAdgBtAGoAbwBuAGcAIABCAGEAaAAiACAAbwByACAAdABoAGUAIAB3AG8AcgBkACAAIgBBAHIAZQB2ACIALgAKAAoAVABoAGkAcwAgAEwAaQBjAGUAbgBzAGUAIABiAGUAYwBvAG0AZQBzACAAbgB1AGwAbAAgAGEAbgBkACAAdgBvAGkAZAAgAHQAbwAgAHQAaABlACAAZQB4AHQAZQBuAHQAIABhAHAAcABsAGkAYwBhAGIAbABlACAAdABvACAARgBvAG4AdABzAAoAbwByACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAHQAaABhAHQAIABoAGEAcwAgAGIAZQBlAG4AIABtAG8AZABpAGYAaQBlAGQAIABhAG4AZAAgAGkAcwAgAGQAaQBzAHQAcgBpAGIAdQB0AGUAZAAgAHUAbgBkAGUAcgAgAHQAaABlACAACgAiAFQAYQB2AG0AagBvAG4AZwAgAEIAYQBoACAAQQByAGUAdgAiACAAbgBhAG0AZQBzAC4ACgAKAFQAaABlACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAG0AYQB5ACAAYgBlACAAcwBvAGwAZAAgAGEAcwAgAHAAYQByAHQAIABvAGYAIABhACAAbABhAHIAZwBlAHIAIABzAG8AZgB0AHcAYQByAGUAIABwAGEAYwBrAGEAZwBlACAAYgB1AHQACgBuAG8AIABjAG8AcAB5ACAAbwBmACAAbwBuAGUAIABvAHIAIABtAG8AcgBlACAAbwBmACAAdABoAGUAIABGAG8AbgB0ACAAUwBvAGYAdAB3AGEAcgBlACAAdAB5AHAAZQBmAGEAYwBlAHMAIABtAGEAeQAgAGIAZQAgAHMAbwBsAGQAIABiAHkACgBpAHQAcwBlAGwAZgAuAAoACgBUAEgARQAgAEYATwBOAFQAIABTAE8ARgBUAFcAQQBSAEUAIABJAFMAIABQAFIATwBWAEkARABFAEQAIAAiAEEAUwAgAEkAUwAiACwAIABXAEkAVABIAE8AVQBUACAAVwBBAFIAUgBBAE4AVABZACAATwBGACAAQQBOAFkAIABLAEkATgBEACwACgBFAFgAUABSAEUAUwBTACAATwBSACAASQBNAFAATABJAEUARAAsACAASQBOAEMATABVAEQASQBOAEcAIABCAFUAVAAgAE4ATwBUACAATABJAE0ASQBUAEUARAAgAFQATwAgAEEATgBZACAAVwBBAFIAUgBBAE4AVABJAEUAUwAgAE8ARgAKAE0ARQBSAEMASABBAE4AVABBAEIASQBMAEkAVABZACwAIABGAEkAVABOAEUAUwBTACAARgBPAFIAIABBACAAUABBAFIAVABJAEMAVQBMAEEAUgAgAFAAVQBSAFAATwBTAEUAIABBAE4ARAAgAE4ATwBOAEkATgBGAFIASQBOAEcARQBNAEUATgBUAAoATwBGACAAQwBPAFAAWQBSAEkARwBIAFQALAAgAFAAQQBUAEUATgBUACwAIABUAFIAQQBEAEUATQBBAFIASwAsACAATwBSACAATwBUAEgARQBSACAAUgBJAEcASABUAC4AIABJAE4AIABOAE8AIABFAFYARQBOAFQAIABTAEgAQQBMAEwACgBUAEEAVgBNAEoATwBOAEcAIABCAEEASAAgAEIARQAgAEwASQBBAEIATABFACAARgBPAFIAIABBAE4AWQAgAEMATABBAEkATQAsACAARABBAE0AQQBHAEUAUwAgAE8AUgAgAE8AVABIAEUAUgAgAEwASQBBAEIASQBMAEkAVABZACwACgBJAE4AQwBMAFUARABJAE4ARwAgAEEATgBZACAARwBFAE4ARQBSAEEATAAsACAAUwBQAEUAQwBJAEEATAAsACAASQBOAEQASQBSAEUAQwBUACwAIABJAE4AQwBJAEQARQBOAFQAQQBMACwAIABPAFIAIABDAE8ATgBTAEUAUQBVAEUATgBUAEkAQQBMAAoARABBAE0AQQBHAEUAUwAsACAAVwBIAEUAVABIAEUAUgAgAEkATgAgAEEATgAgAEEAQwBUAEkATwBOACAATwBGACAAQwBPAE4AVABSAEEAQwBUACwAIABUAE8AUgBUACAATwBSACAATwBUAEgARQBSAFcASQBTAEUALAAgAEEAUgBJAFMASQBOAEcACgBGAFIATwBNACwAIABPAFUAVAAgAE8ARgAgAFQASABFACAAVQBTAEUAIABPAFIAIABJAE4AQQBCAEkATABJAFQAWQAgAFQATwAgAFUAUwBFACAAVABIAEUAIABGAE8ATgBUACAAUwBPAEYAVABXAEEAUgBFACAATwBSACAARgBSAE8ATQAKAE8AVABIAEUAUgAgAEQARQBBAEwASQBOAEcAUwAgAEkATgAgAFQASABFACAARgBPAE4AVAAgAFMATwBGAFQAVwBBAFIARQAuAAoACgBFAHgAYwBlAHAAdAAgAGEAcwAgAGMAbwBuAHQAYQBpAG4AZQBkACAAaQBuACAAdABoAGkAcwAgAG4AbwB0AGkAYwBlACwAIAB0AGgAZQAgAG4AYQBtAGUAIABvAGYAIABUAGEAdgBtAGoAbwBuAGcAIABCAGEAaAAgAHMAaABhAGwAbAAgAG4AbwB0AAoAYgBlACAAdQBzAGUAZAAgAGkAbgAgAGEAZAB2AGUAcgB0AGkAcwBpAG4AZwAgAG8AcgAgAG8AdABoAGUAcgB3AGkAcwBlACAAdABvACAAcAByAG8AbQBvAHQAZQAgAHQAaABlACAAcwBhAGwAZQAsACAAdQBzAGUAIABvAHIAIABvAHQAaABlAHIACgBkAGUAYQBsAGkAbgBnAHMAIABpAG4AIAB0AGgAaQBzACAARgBvAG4AdAAgAFMAbwBmAHQAdwBhAHIAZQAgAHcAaQB0AGgAbwB1AHQAIABwAHIAaQBvAHIAIAB3AHIAaQB0AHQAZQBuACAAYQB1AHQAaABvAHIAaQB6AGEAdABpAG8AbgAKAGYAcgBvAG0AIABUAGEAdgBtAGoAbwBuAGcAIABCAGEAaAAuACAARgBvAHIAIABmAHUAcgB0AGgAZQByACAAaQBuAGYAbwByAG0AYQB0AGkAbwBuACwAIABjAG8AbgB0AGEAYwB0ADoAIAB0AGEAdgBtAGoAbwBuAGcAIABAACAAZgByAGUAZQAKAC4AIABmAHIALgBoAHQAdABwADoALwAvAGQAZQBqAGEAdgB1AC4AcwBvAHUAcgBjAGUAZgBvAHIAZwBlAC4AbgBlAHQALwB3AGkAawBpAC8AaQBuAGQAZQB4AC4AcABoAHAALwBMAGkAYwBlAG4AcwBlAAAAAwAAAAAAAP/YAFoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIACAAC//8AAwABAAAADAAAAAAAAAACAAEAAQATAAEAAAABAAAACgAcAB4AAURGTFQACAAEAAAAAP//AAAAAAAAAAEAAAAKAJIAlAAUREZMVAB6YXJhYgCEYXJtbgCEYnJhaQCEY2FucwCEY2hlcgCEY3lybACEZ2VvcgCEZ3JlawCEaGFuaQCEaGVicgCEa2FuYQCEbGFvIACEbGF0bgCEbWF0aACEbmtvIACEb2dhbQCEcnVucgCEdGZuZwCEdGhhaQCEAAQAAAAA//8AAAAAAAAAAAAAAAAAAQAAAAoA4ADoAFAAPAwAB90AAAAAAoIAAARgAAAF1QAAAAAAAARgAAAAAAAAAAAAAAAAAAAEYAAAAAAAAAFoAAAEYAAAAFUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ4AAAJ2AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABaAAABDgAAAFoAAABaAAABDgAAAAAAAAAAAAABDgAAAFoAAABaAAABDgAAAFoAAABaAAAAWgAAAXIAAABaAAAAWgAAAjgAAPuPAAAAPAAAAAAAAAAAACgACgAKAAAAAAABAAAAAA==") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #f4efe6;
+      --bg-elev: #fffdf8;
+      --bg-subtle: #ebe4d6;
+      --bg-inset: #e4dccb;
+      --text: #1c1914;
+      --text-secondary: #5c564c;
+      --text-tertiary: #7a7368;
+      --border: #d4cbb8;
+      --border-strong: #b7ad99;
+      --accent: #8a4b12;
+      --accent-soft: #f3e2cc;
+      --accent-text: #6d3a0c;
+      --shadow: 0 10px 30px rgba(48, 36, 18, 0.08);
+      --fire: #2f6fad;
+      --water: #b08912;
+      --air: #1f8a96;
+      --earth: #6b7280;
+      --row-sel: #f3e2cc;
+      --focus: #8a4b12;
+      --danger-soft: #f6e4d4;
+      --header-bg: rgba(244, 239, 230, 0.92);
+      --wheel-hub: #fffdf8;
+      --court-fill: #efe8da;
+      --court-active: #f3e2cc;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #12141a;
+      --bg-elev: #1b1e27;
+      --bg-subtle: #232733;
+      --bg-inset: #2a2f3c;
+      --text: #f3efe6;
+      --text-secondary: #c4bdb0;
+      --text-tertiary: #9a9386;
+      --border: #343a48;
+      --border-strong: #4a5162;
+      --accent: #e0b15a;
+      --accent-soft: #3a2f1c;
+      --accent-text: #f0d7a2;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --fire: #7eb0e0;
+      --water: #e0c15a;
+      --air: #6ec9d2;
+      --earth: #a8b0be;
+      --row-sel: #3a2f1c;
+      --focus: #e0b15a;
+      --danger-soft: #3a2a1c;
+      --header-bg: rgba(18, 20, 26, 0.92);
+      --wheel-hub: #1b1e27;
+      --court-fill: #232733;
+      --court-active: #3a2f1c;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .glyph, .wheel text.glyph {
+      font-family: "Thoth Symbols", "DejaVu Sans", "Noto Sans Symbols", sans-serif;
+      font-variant-emoji: text;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      line-height: 1.55;
+      font-size: 17px;
+    }
+    a { color: var(--accent-text); }
+    a:focus-visible, button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -40px;
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 8px 12px;
+      z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner, .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 8px 0;
+    }
+    .brand {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav {
+      display: none;
+      gap: 4px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 999px;
+    }
+    .nav a:hover { background: var(--bg-subtle); color: var(--text); }
+    .theme-toggle {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .theme-toggle:hover { border-color: var(--border-strong); }
+
+    header.hero { padding: 36px 0 8px; }
+    .kicker {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .summary {
+      margin: 0;
+      max-width: 46rem;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+    .sources {
+      margin: 14px 0 0;
+      color: var(--text-tertiary);
+      font-size: 0.92rem;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 8px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .toc a {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .toc a:hover { border-color: var(--accent); }
+
+    section { padding: 28px 0 8px; scroll-margin-top: 72px; }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+    .caption {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+    p { margin: 0 0 14px; }
+
+    .rules {
+      display: grid;
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+    .rule {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .rule h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .rule p { margin: 0; color: var(--text-secondary); }
+
+    .wheel-layout {
+      display: grid;
+      gap: 18px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .wheel-layout, .wheel-panel, .wheel-wrap { min-width: 0; max-width: 100%; }
+    .wheel-panel { padding: 8px 8px 4px; }
+    .wheel-wrap { width: 100%; }
+    .wheel {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 720px;
+      margin: 0 auto;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .sign-strip {
+      display: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px 8px 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .sign-strip button {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sign-strip button[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .details { padding: 16px 16px 8px; }
+    .details h3 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+    .details .sub {
+      margin: 0 0 12px;
+      color: var(--text-secondary);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+    .prop {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr;
+      gap: 8px;
+      padding: 9px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.98rem;
+    }
+    .prop dt {
+      margin: 0;
+      color: var(--text-tertiary);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding-top: 3px;
+    }
+    .prop dd { margin: 0; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .field label {
+      display: block;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    select, .btn {
+      width: 100%;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .btn { cursor: pointer; }
+    .btn:hover { border-color: var(--accent); }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 12px 0 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .note {
+      margin: 12px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .table-hint {
+      display: none;
+      margin: 0 0 8px;
+      color: var(--text-tertiary);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-elev);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 13.5px;
+      min-width: 720px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr { cursor: default; }
+    #decan-table tbody tr { cursor: pointer; }
+    #decan-table tbody tr:hover td { background: var(--bg-subtle); }
+    tr.selected td { background: var(--row-sel); }
+    .trump-filter { max-width: 280px; margin-bottom: 12px; }
+
+    blockquote {
+      margin: 16px 0 0;
+      padding: 4px 0 4px 16px;
+      border-left: 3px solid var(--accent);
+      color: var(--text-secondary);
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--text-tertiary);
+    }
+    .callout {
+      margin: 22px 0 8px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--danger-soft);
+      border: 1px solid var(--border);
+    }
+    .callout strong { color: var(--accent-text); }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--text-tertiary);
+      font-size: 0.92rem;
+    }
+
+    .wheel .hit { cursor: pointer; }
+    .wheel .hit:focus { outline: none; }
+    .wheel .hit:focus-visible path { stroke: var(--focus); stroke-width: 3; }
+    .wheel-hint {
+      display: none;
+      margin: 0;
+      padding: 0 12px 8px;
+      color: var(--text-tertiary);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 12px;
+    }
+    .wheel .dim { opacity: 0.22; }
+    .wheel .sign-dim { opacity: 0.3; }
+    .wheel text { pointer-events: none; user-select: none; }
+
+    @media (min-width: 760px) {
+      .nav { display: flex; }
+      .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+      .wheel-layout { grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr); }
+      .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 759px) {
+      body { font-size: 16px; }
+      .prop { grid-template-columns: 1fr; gap: 2px; }
+      .sign-strip { display: grid; }
+      .table-hint { display: block; }
+      .wheel-hint { display: block; }
+      .wheel-panel { overflow: hidden; }
+      .wheel-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+      .wheel { width: 680px; max-width: none; }
+      .wheel-panel { padding-bottom: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Thoth Tarot</a>
+      <div class="top-actions">
+        <nav class="nav" aria-label="Sections">
+          <a href="#overview">Overview</a>
+          <a href="#wheel">Wheel</a>
+          <a href="#decans">Decans</a>
+          <a href="#trumps">Trumps</a>
+          <a href="#courts">Courts</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="wrap">
+    <header class="hero" id="top">
+      <p class="kicker">Checked against The Book of Thoth</p>
+      <h1>Planets, Constellations and the Thoth Tarot</h1>
+      <p class="summary">How the 78 cards of the Thoth deck map onto the elements, the seven classical planets and the twelve signs of the zodiac, checked card by card against The Book of Thoth.</p>
+      <p class="sources">Sources: Aleister Crowley, The Book of Thoth (1944); The Equinox, Vol. I, No. 5 (Samekh as Temperance, the older name of Art).</p>
+      <nav class="toc" aria-label="Contents">
+        <a href="#overview">How the deck maps the heavens</a>
+        <a href="#wheel">Interactive zodiac wheel</a>
+        <a href="#decans">The 36 decans</a>
+        <a href="#trumps">The 22 trumps</a>
+        <a href="#courts">Court cards and Aces</a>
+      </nav>
+    </header>
+
+    <section id="overview">
+      <h2>How the deck maps the heavens</h2>
+      <p>The 78 cards divide as 22 trumps, 16 court cards and 40 small cards. The trumps carry the 22 letters of the Hebrew alphabet as the Sepher Yetzirah classes them: 3 Mother letters for the elements, 7 double letters for the planets, and 12 single letters for the signs of the zodiac. The zodiac itself is a circle of 360°, cut into 36 decans of 10°, three to each sign. Each decan is ruled by one of the seven classical planets and belongs to one small card from 2 to 10. The twelve Knights, Queens and Princes rule arcs of 30° that straddle the signs, and the four Aces and four Princesses stand outside the zodiac as the roots of the elements and the quadrants about the North Pole.</p>
+      <div class="rules">
+        <article class="rule">
+          <h3>1. Element gives the suit.</h3>
+          <p>Fire is Wands, Water is Cups, Air is Swords, Earth is Disks. Aries, Leo and Sagittarius give Wands; Cancer, Scorpio and Pisces give Cups; Libra, Aquarius and Gemini give Swords; Capricorn, Taurus and Virgo give Disks.</p>
+        </article>
+        <article class="rule">
+          <h3>2. Modality gives the number.</h3>
+          <p>Cardinal signs (Aries, Cancer, Libra, Capricorn) take the 2, 3 and 4. Fixed signs (Taurus, Leo, Scorpio, Aquarius) take the 5, 6 and 7. Mutable signs (Gemini, Virgo, Sagittarius, Pisces) take the 8, 9 and 10.</p>
+        </article>
+        <article class="rule">
+          <h3>3. The Chaldean order gives the planet.</h3>
+          <p>Begin at 0° Aries with Mars, the 2 of Wands, and go on in the order of apparent slowness: Mars, Sun, Venus, Mercury, Moon, Saturn, Jupiter, then Mars again. Thirty-six decans are five full cycles of seven (35) plus one, so the last decan, 20°–30° Pisces, is Mars again, the 10 of Cups. Mars therefore stands on both sides of the equinox, as the 10 of Cups before it and the 2 of Wands after it.</p>
+        </article>
+      </div>
+      <p>Two departures from the older Golden Dawn and Waite–Smith order matter here. First, following Liber AL I.57, “Tzaddi is not the Star,” The Emperor (IV) takes Tzaddi and Aries, and The Star (XVII) takes Heh and Aquarius. Second, Adjustment (VIII) is Libra and Lust (XI) is Leo, which reverses the older placing of Justice and Strength; the numbers printed on the cards stay VIII and XI. The Book of Thoth notes that these two swaps mirror each other: Aries and Aquarius turn about Pisces as Leo and Libra turn about Virgo.</p>
+    </section>
+
+    <section id="wheel">
+      <h2>Interactive zodiac wheel</h2>
+      <p class="caption">Outer ring: the 12 signs and their trumps. Middle ring: the 36 decans, each with its planet glyph and small card. Inner ring: the Knights, Queens and Princes, offset by 20°. Click a sign or a decan.</p>
+      <div class="wheel-layout">
+        <div class="panel wheel-panel">
+          <div class="wheel-wrap" id="wheel-wrap"></div>
+          <p class="wheel-hint">Swipe the wheel sideways to read every label. The buttons below select a sign.</p>
+          <div class="sign-strip" id="sign-strip" aria-label="Signs"></div>
+        </div>
+        <aside class="panel details" aria-live="polite">
+          <h3 id="detail-title">Aries</h3>
+          <p class="sub" id="detail-sub"></p>
+          <dl id="detail-list"></dl>
+        </aside>
+      </div>
+      <div class="filters" role="group" aria-label="Filters">
+        <div class="field">
+          <label for="suit-filter">Suit / element</label>
+          <select id="suit-filter">
+            <option value="All">All suits</option>
+            <option value="Wands">Wands · Fire</option>
+            <option value="Cups">Cups · Water</option>
+            <option value="Swords">Swords · Air</option>
+            <option value="Disks">Disks · Earth</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="planet-filter">Planet</label>
+          <select id="planet-filter"></select>
+        </div>
+        <div class="field">
+          <label for="sign-filter">Sign</label>
+          <select id="sign-filter"></select>
+        </div>
+        <div class="field">
+          <label for="reset-filters">&nbsp;</label>
+          <button class="btn" id="reset-filters" type="button">Reset filters</button>
+        </div>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch" style="background:var(--fire)"></i>Fire · Wands</span>
+        <span><i class="swatch" style="background:var(--water)"></i>Water · Cups</span>
+        <span><i class="swatch" style="background:var(--air)"></i>Air · Swords</span>
+        <span><i class="swatch" style="background:var(--earth)"></i>Earth · Disks</span>
+      </div>
+      <p class="note">The filters dim the decans that do not match on the wheel and narrow the decan table below. On the wheel, Fire is blue, Water yellow, Air cyan and Earth gray.</p>
+    </section>
+
+    <section id="decans">
+      <h2>The 36 decans</h2>
+      <p class="caption" id="decan-caption">Showing 36 of 36 decans, in zodiacal order from 0° Aries. Highlighted rows are the current wheel selection.</p>
+      <p class="table-hint">Scroll sideways to see every column.</p>
+      <div class="table-wrap">
+        <table id="decan-table">
+          <thead>
+            <tr>
+              <th>Sign</th>
+              <th>Degrees</th>
+              <th>Element · suit</th>
+              <th>Modality</th>
+              <th>Ruler</th>
+              <th>Card</th>
+              <th>Title</th>
+              <th>Court card</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="trumps">
+      <h2>The 22 trumps</h2>
+      <div class="field trump-filter">
+        <label for="trump-filter">Attribution</label>
+        <select id="trump-filter">
+          <option value="All">All 22 trumps</option>
+          <option value="Element">3 elements</option>
+          <option value="Planet">7 planets</option>
+          <option value="Sign">12 signs</option>
+        </select>
+      </div>
+      <p class="table-hint">Scroll sideways to see every column.</p>
+      <div class="table-wrap">
+        <table id="trump-table">
+          <thead>
+            <tr>
+              <th>Atu</th>
+              <th>Trump</th>
+              <th>Attribution</th>
+              <th>Hebrew letter</th>
+              <th>Category</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Shin serves for both Fire and Spirit, and Tau for both Saturn and Earth; The Book of Thoth calls this overlap a doctrine in itself. The letters of XIV Art (Samekh) and XIX The Sun (Resh) are not named in their chapters of The Book of Thoth: Samekh is confirmed from The Equinox I.5, and Resh follows from the book's list of the seven double letters.</p>
+    </section>
+
+    <section id="courts">
+      <h2>Court cards and Aces</h2>
+      <p class="table-hint">Scroll sideways to see every column.</p>
+      <div class="table-wrap">
+        <table id="court-table">
+          <thead>
+            <tr>
+              <th>Card</th>
+              <th>Elemental part</th>
+              <th>Domain</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Each Knight, Queen or Prince rules from the 21st degree of one sign to the 20th degree of the next, that is, the last decan of one sign and the first two of the next. The Book of Thoth also notes that the elemental part of a court card does not follow its zodiacal element: the Knight of Wands, the fiery part of Fire, rules the last decan of Scorpio and the first two of Sagittarius.</p>
+      <blockquote>
+        <p>The Meridian is the Great Pyramid, and the Elements rule, going Eastward, in the order of Tetragrammaton, Fire, Water, Air, Earth.</p>
+        <cite>The Book of Thoth, The Four Aces</cite>
+      </blockquote>
+    </section>
+
+    <div class="callout">
+      <strong>Mars at the equinox.</strong> Because 36 is one more than five sevens, the Chaldean cycle does not close on itself: Mars rules both 20°–30° Pisces (10 of Cups · Satiety) and 0°–10° Aries (2 of Wands · Dominion).
+    </div>
+
+    <footer>
+      <p>All 78 cards: 22 trumps, 36 decan small cards, 16 court cards, and 4 Aces. Open this file locally or share the hosted page; the chart needs no network connection.</p>
+    </footer>
+  </main>
+
+  <script>
+    const SIGNS = [
+      { name: "Aries", glyph: "♈", element: "Fire", suit: "Wands", modality: "Cardinal", trump: "IV · The Emperor" },
+      { name: "Taurus", glyph: "♉", element: "Earth", suit: "Disks", modality: "Fixed", trump: "V · The Hierophant" },
+      { name: "Gemini", glyph: "♊", element: "Air", suit: "Swords", modality: "Mutable", trump: "VI · The Lovers" },
+      { name: "Cancer", glyph: "♋", element: "Water", suit: "Cups", modality: "Cardinal", trump: "VII · The Chariot" },
+      { name: "Leo", glyph: "♌", element: "Fire", suit: "Wands", modality: "Fixed", trump: "XI · Lust" },
+      { name: "Virgo", glyph: "♍", element: "Earth", suit: "Disks", modality: "Mutable", trump: "IX · The Hermit" },
+      { name: "Libra", glyph: "♎", element: "Air", suit: "Swords", modality: "Cardinal", trump: "VIII · Adjustment" },
+      { name: "Scorpio", glyph: "♏", element: "Water", suit: "Cups", modality: "Fixed", trump: "XIII · Death" },
+      { name: "Sagittarius", glyph: "♐", element: "Fire", suit: "Wands", modality: "Mutable", trump: "XIV · Art" },
+      { name: "Capricorn", glyph: "♑", element: "Earth", suit: "Disks", modality: "Cardinal", trump: "XV · The Devil" },
+      { name: "Aquarius", glyph: "♒", element: "Air", suit: "Swords", modality: "Fixed", trump: "XVII · The Star" },
+      { name: "Pisces", glyph: "♓", element: "Water", suit: "Cups", modality: "Mutable", trump: "XVIII · The Moon" },
+    ];
+
+    const P = { Mars: "♂", Sun: "☉", Venus: "♀", Mercury: "☿", Moon: "☽", Saturn: "♄", Jupiter: "♃" };
+    const PLANETS = ["Mars", "Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter"];
+
+    // Zodiacal order from 0° Aries; planet rulers follow the Chaldean cycle Mars → Sun → Venus → Mercury → Moon → Saturn → Jupiter.
+    const RAW = [
+      [0, 1, "Mars", "2 of Wands", "Dominion"],
+      [0, 2, "Sun", "3 of Wands", "Virtue"],
+      [0, 3, "Venus", "4 of Wands", "Completion"],
+      [1, 1, "Mercury", "5 of Disks", "Worry"],
+      [1, 2, "Moon", "6 of Disks", "Success"],
+      [1, 3, "Saturn", "7 of Disks", "Failure"],
+      [2, 1, "Jupiter", "8 of Swords", "Interference"],
+      [2, 2, "Mars", "9 of Swords", "Cruelty"],
+      [2, 3, "Sun", "10 of Swords", "Ruin"],
+      [3, 1, "Venus", "2 of Cups", "Love"],
+      [3, 2, "Mercury", "3 of Cups", "Abundance"],
+      [3, 3, "Moon", "4 of Cups", "Luxury"],
+      [4, 1, "Saturn", "5 of Wands", "Strife"],
+      [4, 2, "Jupiter", "6 of Wands", "Victory"],
+      [4, 3, "Mars", "7 of Wands", "Valour"],
+      [5, 1, "Sun", "8 of Disks", "Prudence"],
+      [5, 2, "Venus", "9 of Disks", "Gain"],
+      [5, 3, "Mercury", "10 of Disks", "Wealth"],
+      [6, 1, "Moon", "2 of Swords", "Peace"],
+      [6, 2, "Saturn", "3 of Swords", "Sorrow"],
+      [6, 3, "Jupiter", "4 of Swords", "Truce"],
+      [7, 1, "Mars", "5 of Cups", "Disappointment"],
+      [7, 2, "Sun", "6 of Cups", "Pleasure"],
+      [7, 3, "Venus", "7 of Cups", "Debauch"],
+      [8, 1, "Mercury", "8 of Wands", "Swiftness"],
+      [8, 2, "Moon", "9 of Wands", "Strength"],
+      [8, 3, "Saturn", "10 of Wands", "Oppression"],
+      [9, 1, "Jupiter", "2 of Disks", "Change"],
+      [9, 2, "Mars", "3 of Disks", "Work"],
+      [9, 3, "Sun", "4 of Disks", "Power"],
+      [10, 1, "Venus", "5 of Swords", "Defeat"],
+      [10, 2, "Mercury", "6 of Swords", "Science"],
+      [10, 3, "Moon", "7 of Swords", "Futility"],
+      [11, 1, "Saturn", "8 of Cups", "Indolence"],
+      [11, 2, "Jupiter", "9 of Cups", "Happiness"],
+      [11, 3, "Mars", "10 of Cups", "Satiety"],
+    ];
+
+    const DECANS = RAW.map(function (row) {
+      return { sign: row[0], decan: row[1], planet: row[2], planetGlyph: P[row[2]], card: row[3], title: row[4] };
+    });
+
+    const COURTS = [
+      { card: "Knight of Wands", part: "Fire of Fire", from: 7, to: 8, span: "21st° Scorpio → 20th° Sagittarius" },
+      { card: "Queen of Wands", part: "Water of Fire", from: 11, to: 0, span: "21st° Pisces → 20th° Aries" },
+      { card: "Prince of Wands", part: "Air of Fire", from: 3, to: 4, span: "21st° Cancer → 20th° Leo" },
+      { card: "Knight of Cups", part: "Fire of Water", from: 10, to: 11, span: "21st° Aquarius → 20th° Pisces" },
+      { card: "Queen of Cups", part: "Water of Water", from: 2, to: 3, span: "21st° Gemini → 20th° Cancer" },
+      { card: "Prince of Cups", part: "Air of Water", from: 6, to: 7, span: "21st° Libra → 20th° Scorpio" },
+      { card: "Knight of Swords", part: "Fire of Air", from: 1, to: 2, span: "21st° Taurus → 20th° Gemini" },
+      { card: "Queen of Swords", part: "Water of Air", from: 5, to: 6, span: "21st° Virgo → 20th° Libra" },
+      { card: "Prince of Swords", part: "Air of Air", from: 9, to: 10, span: "21st° Capricorn → 20th° Aquarius" },
+      { card: "Knight of Disks", part: "Fire of Earth", from: 4, to: 5, span: "21st° Leo → 20th° Virgo" },
+      { card: "Queen of Disks", part: "Water of Earth", from: 8, to: 9, span: "21st° Sagittarius → 20th° Capricorn" },
+      { card: "Prince of Disks", part: "Air of Earth", from: 0, to: 1, span: "21st° Aries → 20th° Taurus" },
+    ];
+
+    const PRINCESSES = [
+      ["Princess of Wands", "Earth of Fire", "Quadrant of the heavens about the North Pole; with the Ace of Wands, roughly Asia"],
+      ["Princess of Cups", "Earth of Water", "Quadrant of the heavens about the North Pole; with the Ace of Cups, roughly the Pacific Ocean"],
+      ["Princess of Swords", "Earth of Air", "Quadrant of the heavens about the North Pole; with the Ace of Swords, roughly the Americas"],
+      ["Princess of Disks", "Earth of Earth", "Quadrant of the heavens about the North Pole; with the Ace of Disks, roughly Europe and Africa"],
+    ];
+
+    const ACES = [
+      ["Ace of Wands", "Root of Fire", "Root of the element of Fire; linked to the Princess of Wands"],
+      ["Ace of Cups", "Root of Water", "Root of the element of Water; linked to the Princess of Cups"],
+      ["Ace of Swords", "Root of Air", "Root of the element of Air; linked to the Princess of Swords"],
+      ["Ace of Disks", "Root of Earth", "Root of the element of Earth; linked to the Princess of Disks"],
+    ];
+
+    const TRUMPS = [
+      { atu: "0", name: "The Fool", attribution: "Air", letter: "Aleph", category: "Element" },
+      { atu: "I", name: "The Magus", attribution: "Mercury", letter: "Beth", category: "Planet", note: "Chapter headed “The Juggler”" },
+      { atu: "II", name: "The High Priestess", attribution: "Moon", letter: "Gimel", category: "Planet" },
+      { atu: "III", name: "The Empress", attribution: "Venus", letter: "Daleth", category: "Planet" },
+      { atu: "IV", name: "The Emperor", attribution: "Aries", letter: "Tzaddi", category: "Sign", note: "Thoth exchange" },
+      { atu: "V", name: "The Hierophant", attribution: "Taurus", letter: "Vau", category: "Sign" },
+      { atu: "VI", name: "The Lovers", attribution: "Gemini", letter: "Zain", category: "Sign" },
+      { atu: "VII", name: "The Chariot", attribution: "Cancer", letter: "Cheth", category: "Sign" },
+      { atu: "VIII", name: "Adjustment", attribution: "Libra", letter: "Lamed", category: "Sign", note: "Thoth exchange" },
+      { atu: "IX", name: "The Hermit", attribution: "Virgo", letter: "Yod", category: "Sign" },
+      { atu: "X", name: "Fortune", attribution: "Jupiter", letter: "Kaph", category: "Planet" },
+      { atu: "XI", name: "Lust", attribution: "Leo", letter: "Teth", category: "Sign", note: "Thoth exchange" },
+      { atu: "XII", name: "The Hanged Man", attribution: "Water", letter: "Mem", category: "Element" },
+      { atu: "XIII", name: "Death", attribution: "Scorpio", letter: "Nun", category: "Sign" },
+      { atu: "XIV", name: "Art", attribution: "Sagittarius", letter: "Samekh", category: "Sign", note: "Letter from Equinox I.5" },
+      { atu: "XV", name: "The Devil", attribution: "Capricorn", letter: "Ayin", category: "Sign" },
+      { atu: "XVI", name: "The Tower", attribution: "Mars", letter: "Peh", category: "Planet" },
+      { atu: "XVII", name: "The Star", attribution: "Aquarius", letter: "Heh", category: "Sign", note: "Thoth exchange" },
+      { atu: "XVIII", name: "The Moon", attribution: "Pisces", letter: "Qoph", category: "Sign" },
+      { atu: "XIX", name: "The Sun", attribution: "Sun", letter: "Resh", category: "Planet", note: "Letter by the double-letter series" },
+      { atu: "XX", name: "The Aeon", attribution: "Fire and Spirit", letter: "Shin", category: "Element" },
+      { atu: "XXI", name: "The Universe", attribution: "Saturn and Earth", letter: "Tau", category: "Planet" },
+    ];
+
+    const DEG = ["0°–10°", "10°–20°", "20°–30°"];
+    const ORDINALS = ["1st decan", "2nd decan", "3rd decan"];
+
+    const state = {
+      selectedSign: 0,
+      selectedDecan: null,
+      suit: "All",
+      planet: "All",
+      signFilter: "All",
+      trumpCat: "All",
+    };
+
+    function courtForDecan(sign, decan) {
+      if (decan === 3) return COURTS.find(function (c) { return c.from === sign; });
+      return COURTS.find(function (c) { return c.to === sign; });
+    }
+
+    function courtsForSign(sign) {
+      return COURTS.filter(function (c) { return c.from === sign || c.to === sign; });
+    }
+
+    function polar(cx, cy, r, lon) {
+      var a = ((lon - 90) * Math.PI) / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+
+    function sector(cx, cy, r0, r1, a0, a1) {
+      var p0 = polar(cx, cy, r1, a0);
+      var p1 = polar(cx, cy, r1, a1);
+      var p2 = polar(cx, cy, r0, a1);
+      var p3 = polar(cx, cy, r0, a0);
+      return "M" + p0[0] + " " + p0[1] + " A" + r1 + " " + r1 + " 0 0 1 " + p1[0] + " " + p1[1] +
+        " L" + p2[0] + " " + p2[1] + " A" + r0 + " " + r0 + " 0 0 0 " + p3[0] + " " + p3[1] + " Z";
+    }
+
+    function elementColor(element) {
+      if (element === "Fire") return "var(--fire)";
+      if (element === "Water") return "var(--water)";
+      if (element === "Air") return "var(--air)";
+      return "var(--earth)";
+    }
+
+    function matchesDecan(d) {
+      var s = SIGNS[d.sign];
+      if (state.suit !== "All" && s.suit !== state.suit) return false;
+      if (state.planet !== "All" && d.planet !== state.planet) return false;
+      if (state.signFilter !== "All" && s.name !== state.signFilter) return false;
+      return true;
+    }
+
+    function svgEl(name, attrs) {
+      var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+      Object.keys(attrs || {}).forEach(function (key) {
+        el.setAttribute(key, attrs[key]);
+      });
+      return el;
+    }
+
+    function addText(parent, x, y, text, attrs) {
+      var t = svgEl("text", Object.assign({
+        x: String(x),
+        y: String(y),
+        "text-anchor": "middle",
+      }, attrs || {}));
+      t.textContent = text;
+      parent.appendChild(t);
+      return t;
+    }
+
+    var restoreFocus = false;
+    var wheelCenteredFor = 0;
+
+    function onActivate(el, fn) {
+      el.addEventListener("pointerdown", function () { restoreFocus = false; });
+      el.addEventListener("click", fn);
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          restoreFocus = true;
+          fn();
+        }
+      });
+    }
+
+    function pick(sign, decan) {
+      state.selectedSign = sign;
+      state.selectedDecan = decan;
+      render();
+    }
+
+    function renderWheel() {
+      var wrap = document.getElementById("wheel-wrap");
+      var focused = document.activeElement && document.activeElement.getAttribute("data-focus");
+      wrap.textContent = "";
+
+      var cx = 400, cy = 400;
+      var rCourtIn = 162, rCourtOut = 206;
+      var rIn = 216, rMid = 304, rOut = 342;
+      var svg = svgEl("svg", {
+        class: "wheel",
+        viewBox: "-28 -20 856 840",
+        role: "img",
+        "aria-label": "Zodiac wheel of 36 decans",
+      });
+
+      var filtering = state.suit !== "All" || state.planet !== "All" || state.signFilter !== "All";
+
+      COURTS.forEach(function (c) {
+        var a0 = c.from * 30 + 20;
+        var a1 = a0 + 30;
+        var active = false;
+        if (state.selectedDecan === null) {
+          active = c.from === state.selectedSign || c.to === state.selectedSign;
+        } else {
+          var over = courtForDecan(state.selectedSign, state.selectedDecan);
+          active = !!(over && over.card === c.card);
+        }
+        var g = svgEl("g");
+        g.appendChild(svgEl("path", {
+          d: sector(cx, cy, rCourtIn, rCourtOut, a0 + 0.45, a1 - 0.45),
+          fill: active ? "var(--court-active)" : "var(--court-fill)",
+          stroke: active ? "var(--accent)" : "var(--border)",
+          "stroke-width": active ? "2" : "1",
+        }));
+        var mid = polar(cx, cy, (rCourtIn + rCourtOut) / 2, a0 + 15);
+        var rank = c.card.split(" ")[0];
+        var suit = c.card.split(" ")[2];
+        addText(g, mid[0], mid[1] - 3, rank, { "font-size": "12", fill: "var(--text)" });
+        addText(g, mid[0], mid[1] + 12, suit, { "font-size": "11", fill: "var(--text-secondary)" });
+        svg.appendChild(g);
+      });
+
+      DECANS.forEach(function (d, i) {
+        var s = SIGNS[d.sign];
+        var lon = d.sign * 30 + (d.decan - 1) * 10;
+        var isSel = d.sign === state.selectedSign && (state.selectedDecan === null || state.selectedDecan === d.decan);
+        var dim = filtering && !matchesDecan(d);
+        var g = svgEl("g", {
+          class: "hit" + (dim ? " dim" : ""),
+          role: "button",
+          tabindex: "0",
+          "data-focus": "decan-" + i,
+          "aria-label": s.name + " " + ORDINALS[d.decan - 1] + ", " + d.planet + ", " + d.card + " " + d.title,
+          "aria-pressed": isSel ? "true" : "false",
+        });
+        g.appendChild(svgEl("path", {
+          d: sector(cx, cy, rIn, rMid, lon + 0.35, lon + 10 - 0.35),
+          fill: elementColor(s.element),
+          "fill-opacity": isSel ? "0.55" : "0.18",
+          stroke: isSel ? "var(--text)" : "var(--border)",
+          "stroke-width": isSel ? "2.4" : "1",
+        }));
+        var glyphAt = polar(cx, cy, rIn + 16, lon + 5);
+        var cardAt = polar(cx, cy, rMid - 28, lon + 5);
+        addText(g, glyphAt[0], glyphAt[1] + 5, d.planetGlyph, { class: "glyph", "font-size": "16", fill: "var(--text)" });
+        addText(g, cardAt[0], cardAt[1] - 2, d.card.split(" ")[0], { "font-size": "13", "font-weight": "650", fill: "var(--text)" });
+        addText(g, cardAt[0], cardAt[1] + 11, s.suit, { "font-size": "9", fill: "var(--text-secondary)" });
+        onActivate(g, function () { pick(d.sign, d.decan); });
+        svg.appendChild(g);
+      });
+
+      SIGNS.forEach(function (s, i) {
+        var a0 = i * 30;
+        var isSel = i === state.selectedSign;
+        var dim = state.signFilter !== "All" && state.signFilter !== s.name ? true : (state.suit !== "All" && s.suit !== state.suit);
+        var g = svgEl("g");
+        var hit = svgEl("g", {
+          class: "hit" + (dim ? " sign-dim" : ""),
+          role: "button",
+          tabindex: "0",
+          "data-focus": "sign-" + i,
+          "aria-label": s.name + ", " + s.trump,
+          "aria-pressed": isSel && state.selectedDecan === null ? "true" : "false",
+        });
+        hit.appendChild(svgEl("path", {
+          d: sector(cx, cy, rMid, rOut, a0 + 0.35, a0 + 30 - 0.35),
+          fill: elementColor(s.element),
+          "fill-opacity": isSel ? "0.5" : "0.14",
+          stroke: isSel ? "var(--text)" : "var(--border)",
+          "stroke-width": isSel ? "2.4" : "1",
+        }));
+        var glyphAt = polar(cx, cy, (rMid + rOut) / 2 + 1, a0 + 15);
+        addText(hit, glyphAt[0], glyphAt[1] + 8, s.glyph, { class: "glyph", "font-size": "22", fill: "var(--text)" });
+        onActivate(hit, function () { pick(i, null); });
+        g.appendChild(hit);
+        var nameAt = polar(cx, cy, rOut + 32, a0 + 15);
+        addText(g, nameAt[0], nameAt[1] + 4, s.name, {
+          class: "sign-name",
+          "font-size": "13",
+          fill: isSel ? "var(--text)" : "var(--text-secondary)",
+          "font-weight": isSel ? "650" : "400",
+        });
+        svg.appendChild(g);
+      });
+
+      svg.appendChild(svgEl("circle", {
+        cx: String(cx),
+        cy: String(cy),
+        r: String(rCourtIn - 8),
+        fill: "var(--wheel-hub)",
+        stroke: "var(--border)",
+      }));
+      var sign = SIGNS[state.selectedSign];
+      addText(svg, cx, cy - 24, sign.name, { "font-size": "18", "font-weight": "650", fill: "var(--text)" });
+      addText(svg, cx, cy - 2, sign.trump, { "font-size": "13", fill: "var(--text-secondary)" });
+      addText(svg, cx, cy + 18, state.selectedDecan === null ? "All three decans" : ORDINALS[state.selectedDecan - 1] + " · " + DEG[state.selectedDecan - 1], { "font-size": "13", fill: "var(--text-secondary)" });
+      addText(svg, cx, cy + 38, "Inner ring: court cards", { "font-size": "12", fill: "var(--text-tertiary)" });
+
+      wrap.appendChild(svg);
+      if (focused && restoreFocus) {
+        var again = wrap.querySelector('[data-focus="' + focused + '"]');
+        if (again) again.focus();
+      }
+      if (wrap.scrollWidth > wrap.clientWidth + 1 && wheelCenteredFor !== wrap.clientWidth) {
+        wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2;
+        wheelCenteredFor = wrap.clientWidth;
+      }
+    }
+
+    function renderSignStrip() {
+      var strip = document.getElementById("sign-strip");
+      strip.textContent = "";
+      SIGNS.forEach(function (s, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        var mark = document.createElement("span");
+        mark.className = "glyph";
+        mark.textContent = s.glyph;
+        btn.appendChild(mark);
+        btn.appendChild(document.createTextNode(" " + s.name));
+        btn.setAttribute("aria-pressed", i === state.selectedSign ? "true" : "false");
+        btn.addEventListener("click", function () { pick(i, null); });
+        strip.appendChild(btn);
+      });
+    }
+
+    function addProp(list, label, value, glyph) {
+      var row = document.createElement("div");
+      row.className = "prop";
+      var dt = document.createElement("dt");
+      dt.textContent = label;
+      var dd = document.createElement("dd");
+      if (glyph) {
+        var mark = document.createElement("span");
+        mark.className = "glyph";
+        mark.textContent = glyph;
+        dd.appendChild(mark);
+        dd.appendChild(document.createTextNode(" " + value));
+      } else {
+        dd.textContent = value;
+      }
+      row.appendChild(dt);
+      row.appendChild(dd);
+      list.appendChild(row);
+    }
+
+    function renderDetails() {
+      var sign = SIGNS[state.selectedSign];
+      var signDecans = DECANS.filter(function (d) { return d.sign === state.selectedSign; });
+      var shown = state.selectedDecan === null ? signDecans : signDecans.filter(function (d) { return d.decan === state.selectedDecan; });
+      var courtLines = state.selectedDecan === null
+        ? courtsForSign(state.selectedSign).map(function (c) { return c.card + " (" + c.span + ")"; })
+        : [ (function () {
+            var c = courtForDecan(state.selectedSign, state.selectedDecan);
+            return c ? c.card + " (" + c.span + ")" : "";
+          })() ];
+
+      var title = document.getElementById("detail-title");
+      title.textContent = "";
+      var titleGlyph = document.createElement("span");
+      titleGlyph.className = "glyph";
+      titleGlyph.textContent = sign.glyph;
+      title.appendChild(titleGlyph);
+      title.appendChild(document.createTextNode(" " + sign.name));
+      document.getElementById("detail-sub").textContent = sign.modality + " · " + sign.element + " · " + sign.suit;
+      var list = document.getElementById("detail-list");
+      list.textContent = "";
+      addProp(list, "Sign", sign.name + " · " + sign.modality + " · " + sign.element, sign.glyph);
+      addProp(list, "Trump", sign.trump);
+      addProp(list, "Suit", sign.suit);
+      shown.forEach(function (d) {
+        addProp(list, ORDINALS[d.decan - 1] + " " + DEG[d.decan - 1], d.planet + " · " + d.card + " · " + d.title, d.planetGlyph);
+      });
+      addProp(list, state.selectedDecan === null ? "Court cards over this sign" : "Court card over this decan", courtLines.join("; "));
+    }
+
+    function renderDecanTable() {
+      var filtered = DECANS.filter(matchesDecan);
+      document.getElementById("decan-caption").textContent =
+        "Showing " + filtered.length + " of 36 decans, in zodiacal order from 0° Aries. Highlighted rows are the current wheel selection.";
+      var tbody = document.querySelector("#decan-table tbody");
+      tbody.textContent = "";
+      filtered.forEach(function (d) {
+        var s = SIGNS[d.sign];
+        var c = courtForDecan(d.sign, d.decan);
+        var isSel = d.sign === state.selectedSign && (state.selectedDecan === null || d.decan === state.selectedDecan);
+        var tr = document.createElement("tr");
+        if (isSel) tr.className = "selected";
+        var cells = [
+          { glyph: s.glyph, text: (isSel ? "▸ " : "") + s.name },
+          { text: DEG[d.decan - 1] },
+          { text: s.element + " · " + s.suit },
+          { text: s.modality },
+          { glyph: d.planetGlyph, text: d.planet },
+          { text: d.card },
+          { text: d.title },
+          { text: c ? c.card : "" },
+        ];
+        cells.forEach(function (cell) {
+          var td = document.createElement("td");
+          if (cell.glyph) {
+            var mark = document.createElement("span");
+            mark.className = "glyph";
+            mark.textContent = cell.glyph;
+            td.appendChild(mark);
+            td.appendChild(document.createTextNode(" " + cell.text));
+          } else {
+            td.textContent = cell.text;
+          }
+          tr.appendChild(td);
+        });
+        tr.addEventListener("click", function () { pick(d.sign, d.decan); });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function categoryLabel(category) {
+      if (category === "Element") return "Element (Mother letter)";
+      if (category === "Planet") return "Planet (double letter)";
+      return "Zodiac sign (single letter)";
+    }
+
+    function renderTrumpTable() {
+      var tbody = document.querySelector("#trump-table tbody");
+      tbody.textContent = "";
+      TRUMPS.filter(function (t) { return state.trumpCat === "All" || t.category === state.trumpCat; }).forEach(function (t) {
+        var tr = document.createElement("tr");
+        [t.atu, t.name, t.attribution, t.letter, categoryLabel(t.category), t.note || ""].forEach(function (value) {
+          var td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCourtTable() {
+      var tbody = document.querySelector("#court-table tbody");
+      if (tbody.childNodes.length) return;
+      var rows = COURTS.map(function (c) { return [c.card, c.part, c.span]; })
+        .concat(PRINCESSES)
+        .concat(ACES);
+      rows.forEach(function (row) {
+        var tr = document.createElement("tr");
+        row.forEach(function (value) {
+          var td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function render() {
+      renderWheel();
+      renderSignStrip();
+      renderDetails();
+      renderDecanTable();
+      renderTrumpTable();
+      renderCourtTable();
+    }
+
+    function fillSelect(select, options) {
+      options.forEach(function (opt) {
+        var o = document.createElement("option");
+        o.value = opt.value;
+        o.textContent = opt.label;
+        select.appendChild(o);
+      });
+    }
+
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute("data-theme", theme);
+      var btn = document.getElementById("theme-toggle");
+      var dark = theme === "dark";
+      btn.textContent = dark ? "Light mode" : "Dark mode";
+      btn.setAttribute("aria-pressed", dark ? "true" : "false");
+      if (persist) {
+        try { localStorage.setItem("thoth-theme", theme); } catch (e) {}
+      }
+    }
+
+    function init() {
+      fillSelect(document.getElementById("planet-filter"), [{ value: "All", label: "All planets" }].concat(PLANETS.map(function (p) {
+        return { value: p, label: P[p] + " " + p };
+      })));
+      fillSelect(document.getElementById("sign-filter"), [{ value: "All", label: "All signs" }].concat(SIGNS.map(function (s) {
+        return { value: s.name, label: s.glyph + " " + s.name };
+      })));
+
+      document.getElementById("suit-filter").addEventListener("change", function (e) {
+        state.suit = e.target.value;
+        render();
+      });
+      document.getElementById("planet-filter").addEventListener("change", function (e) {
+        state.planet = e.target.value;
+        render();
+      });
+      document.getElementById("sign-filter").addEventListener("change", function (e) {
+        state.signFilter = e.target.value;
+        var i = SIGNS.findIndex(function (s) { return s.name === e.target.value; });
+        if (i >= 0) {
+          state.selectedSign = i;
+          state.selectedDecan = null;
+        }
+        render();
+      });
+      document.getElementById("reset-filters").addEventListener("click", function () {
+        state.suit = "All";
+        state.planet = "All";
+        state.signFilter = "All";
+        document.getElementById("suit-filter").value = "All";
+        document.getElementById("planet-filter").value = "All";
+        document.getElementById("sign-filter").value = "All";
+        render();
+      });
+      document.getElementById("trump-filter").addEventListener("change", function (e) {
+        state.trumpCat = e.target.value;
+        renderTrumpTable();
+      });
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+      });
+
+      applyTheme(currentTheme(), false);
+      try {
+        var media = window.matchMedia("(prefers-color-scheme: dark)");
+        var onChange = function () {
+          var saved = null;
+          try { saved = localStorage.getItem("thoth-theme"); } catch (e) {}
+          if (saved !== "light" && saved !== "dark") applyTheme(media.matches ? "dark" : "light", false);
+        };
+        if (media.addEventListener) media.addEventListener("change", onChange);
+        else if (media.addListener) media.addListener(onChange);
+      } catch (e) {}
+
+      render();
+    }
+
+    init();
+  </script>
+</body>
+</html>
