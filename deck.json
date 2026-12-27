@@ -495,13 +495,13 @@
     "suit": "Wands",
     "rank": "Princess",
     "status": "seated",
-    "figure": "Marvin Minsky",
+    "figure": "Coco Chanel",
     "open_note": null,
-    "bio": "Marvin Minsky (1927–2016) was the cognitive scientist and co-founder of the MIT AI Lab, author of The Society of Mind. He sits on the Princess of Wands as the spark of new ideas taking earthly form.",
+    "bio": "Gabrielle 'Coco' Chanel (1883–1971) was the French couturière who founded the House of Chanel and created Chanel No. 5. She sits on the Princess of Wands as the earthly spark of Fire, giving a new form its first shape.",
     "portrait": "assets/portraits/wands-princess.jpg",
     "plate": null,
     "plate_status": "owed",
-    "plate_note": "Owed: Minsky plates on disk show him on the 8 of Swords · Interference, his previous seat."
+    "plate_note": "Owed: no Princess of Wands plate of Chanel found. Previous Minsky plates show him on the 8 of Swords · Interference."
   },
   {
     "id": "cups-ace",
@@ -789,13 +789,13 @@
     "suit": "Swords",
     "rank": "7",
     "status": "seated",
-    "figure": "Coco Chanel",
+    "figure": "Marvin Minsky",
     "open_note": null,
-    "bio": "Gabrielle 'Coco' Chanel (1883–1971) was the French couturière who founded the House of Chanel and created Chanel No. 5. She sits on the 7 of Swords, Futility, the card of effort that cannot secure its prize.",
+    "bio": "Marvin Minsky (1927–2016) was the cognitive scientist and co-founder of the MIT AI Lab, author of The Society of Mind. He sits on the 7 of Swords, Futility, as intellect spent on a prize that will not stay held.",
     "portrait": "assets/portraits/swords-07.jpg",
     "plate": null,
     "plate_status": "owed",
-    "plate_note": "Owed: existing 7 of Swords plates show J. Edgar Hoover, an earlier holder."
+    "plate_note": "Owed: existing 7 of Swords plates show J. Edgar Hoover, an earlier holder. Minsky plates on disk show him on the 8 of Swords · Interference, an earlier seat."
   },
   {
     "id": "swords-08",
