@@ -497,11 +497,11 @@
     "status": "seated",
     "figure": "Coco Chanel",
     "open_note": null,
-    "bio": "Gabrielle 'Coco' Chanel (1883–1971) was the French couturière who founded the House of Chanel and created Chanel No. 5. She sits on the Princess of Wands as the earthly spark of Fire, giving a new form its first shape.",
+    "bio": "Gabrielle \"Coco\" Chanel (1883–1971) rose from the orphanage at Aubazine to remake twentieth-century dress from rue Cambon—burning the corset, cutting jersey into armor, and forging the little black dress and No. 5, alongside an unsanitized wartime record. She sits on the Princess of Wands (Earth of Fire) as the fearless, impulsive spark that gives flame its first tangible form.",
     "portrait": "assets/portraits/wands-princess.jpg",
-    "plate": null,
-    "plate_status": "owed",
-    "plate_note": "Owed: no Princess of Wands plate of Chanel found. Previous Minsky plates show him on the 8 of Swords · Interference."
+    "plate": "assets/plates/wands-princess.jpg",
+    "plate_status": "available",
+    "plate_note": "House XV plate (2026-12-27): archival 1920s Coco Chanel portrait composited onto Thoth Princess of Wands (Earth of Fire) scene."
   },
   {
     "id": "cups-ace",
@@ -791,7 +791,7 @@
     "status": "seated",
     "figure": "Marvin Minsky",
     "open_note": null,
-    "bio": "Marvin Minsky (1927–2016) was the cognitive scientist and co-founder of the MIT AI Lab, author of The Society of Mind. He sits on the 7 of Swords, Futility, as intellect spent on a prize that will not stay held.",
+    "bio": "Marvin Minsky (1927–2016), cognitive scientist and co-founder of the MIT AI Lab, wrote The Society of Mind and pushed early artificial intelligence to its boldest claims. He sits on the 7 of Swords, Futility (Moon in Aquarius), where restless brilliance collides with AI winters and prizes that slip before completion.",
     "portrait": "assets/portraits/swords-07.jpg",
     "plate": null,
     "plate_status": "owed",
